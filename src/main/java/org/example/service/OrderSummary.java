@@ -35,7 +35,7 @@ public class OrderSummary implements FileCollector {
         try {
             Files.write(path, finalList, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new RuntimeException("Файл не найден" + path, e);
+            throw new RuntimeException("Файл не найден " + path, e);
         }
     }
 }
