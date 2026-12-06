@@ -19,7 +19,7 @@ public class OrderParser implements ConverterToOrder {
         for (String orderline : orderStringList) {
             String[] pars = orderline.split("#|\\|");
             if (pars.length < 3) {
-                throw new IllegalArgumentException("Некорректный формат файла: Недостаточно строк" + orderline);
+                throw new IllegalArgumentException("Некорректный формат файла: Недостаточно строк " + orderline);
             }
             LocalDateTime orderData = LocalDateTime.parse(pars[0], FORMATTER);
             String shopName = pars[1];

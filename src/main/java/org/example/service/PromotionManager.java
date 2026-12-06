@@ -28,9 +28,11 @@ public class PromotionManager implements DiscountCalculator {
         List<Order> orderDateDesc = new ArrayList<>(orders);
         Collections.sort(orderDateDesc, Comparator.comparing(Order::getOrderData));
         for (Order order : orderDateDesc) {
-            if (promoSize.compareTo(BigDecimal.ZERO) > 0) {
+            if (promoSize.compareTo(BigDecimal.ZERO) > 0 && promoStep.compareTo(promoSize) <= 0) {
                 BigDecimal localSize = promoSize;
-                BigDecimal finalPrice = order.getWeightKg().multiply(offerPrice).multiply(localSize);
+                BigDecimal discount = localSize.divide(new BigDecimal("100"));
+                BigDecimal multiplier = BigDecimal.ONE.subtract(discount);
+                BigDecimal finalPrice = order.getWeightKg().multiply(offerPrice).multiply(multiplier);
                 order.setFinalPrice(finalPrice);
                 promoSize = localSize.subtract(promoStep);
             } else {
