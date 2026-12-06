@@ -2,7 +2,6 @@ package org.example;
 
 import org.example.entity.Order;
 import org.example.service.PromotionManager;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
