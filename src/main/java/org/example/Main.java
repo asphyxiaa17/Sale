@@ -20,14 +20,14 @@ public class Main {
         try {
             file = reader.read();
         } catch (RuntimeException e) {
-            System.err.println("Не удалось прочитать файл" + e.getMessage());
+            System.err.println("Не удалось прочитать файл " + e.getMessage());
             return;
         }
         OrderParser orderParsing = new OrderParser();
         try {
             orders = orderParsing.parsing(file);
         } catch (IllegalArgumentException e) {
-            System.err.println("Некоректный формат файла" + e.getMessage());
+            System.err.println("Некоректный формат файла " + e.getMessage());
             return;
         }
         PromotionManager promotion = new PromotionManager(orders, BigDecimal.valueOf(50), BigDecimal.valueOf(5), BigDecimal.valueOf(100));
@@ -37,7 +37,7 @@ public class Main {
             OrderSummary summary = new OrderSummary(output);
             summary.storeOrderLine(discountCalculate);
         } catch (RuntimeException e) {
-            System.err.println("Файл не найден" + e.getMessage());
+            System.err.println("Файл не найден " + e.getMessage());
             return;
         }
     }
